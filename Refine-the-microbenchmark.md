@@ -73,4 +73,3 @@ After the first execution of the microbenchmark, the list gets sorted. This chan
         }
     }
 > FINAL STEP. The microbenchmark is complete.
-# Usefulness and feasibility (Discussion)
