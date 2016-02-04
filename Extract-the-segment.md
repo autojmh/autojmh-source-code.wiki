@@ -1,0 +1,37 @@
+The first step is to create a JMH microbenchmark and extract the segment into it. At this point **AutoJMH** will create a code lookig like the following (The ugly name given to the microbenchmark is composed of the fully qualified name of the class and the line containing the code):
+
+    @State(Scope.Thread)
+    public class org_packagename_YourClassName_348 {
+
+        @Benchmark
+        public void doBenchmark() {
+            int a = (int)Math.log(n * n / 2) * myBubbleSort(list);
+        }
+
+    }
+>*STEP 1. Initial microbenchmark generated in  by* ***AutoJMH*** *. This code won't compile*
+
+This code have problems. First of all, it simply won't compile. The declaration of both the variables `list`, `n` and the method `myCustomSortMethod` are missing, meaning that **AutoJMH** still needs to perform another pass, where the tool declares all variables the segment needs as public fields in the generated microbenchmark. It also copy into the microbenchmark all the private static methods the segment uses. After the second pass, the microbenchmark can already compile:
+
+
+    @State(Scope.Thread)
+    public class org_packagename_YourClassName_348 {
+        int n;
+        List<Integer> list;
+
+        private static int gnomesort(List<Integer> ar) {
+            int i = 0; int k = 0;
+            while (i < ar.size()) {
+                if (i == 0 || ar.get(i-1) <= ar.get(i)) i++;
+                else { int tmp = ar.get(i); ar.set(i, ar.get(i-1)); ar.set(--i, tmp); }
+                k++;
+            }
+            return k;
+        }
+
+        @Benchmark
+        public void doBenchmark() {
+          int a = (int)Math.log(n * n / 2) * gnomesort(list);
+        }
+    }
+>*STEP 2.* ***AutoJMH*** *refines the microbenchmark to include variable and method declarations. The code can compile now, but still have deficiencies*. 
