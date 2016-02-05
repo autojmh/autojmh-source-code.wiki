@@ -1,3 +1,4 @@
+## Extract the segment
 The first step is to create a JMH microbenchmark and extract the segment into it. At this point **AutoJMH** will create a code lookig like the following (The ugly name given to the microbenchmark is composed of the fully qualified name of the class and the line containing the code):
 
     @State(Scope.Thread)
