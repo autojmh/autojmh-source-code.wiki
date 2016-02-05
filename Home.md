@@ -5,6 +5,6 @@ We start this project because we want to asses the performance of different vers
 **AutoJMH** works on the assumption that the user wants to measure the performance of the segment under the specific conditions given by the  training execution. This could be seen both as a strength and a limitation since it properly reflects a real usage but at the same time can only reproduce the specific cases present in the training execution. 
 
 1. [Features](https://github.com/autojmh/autojmh-source-code/wiki/Features-of-AutoJMH)
-    1. [Extract the segment] (https://github.com/autojmh/autojmh-source-code/wiki/Extract-the-segment)
+2. [Microbenchmark generation process] (https://github.com/autojmh/autojmh-source-code/wiki/Microbenchmark-generation-process)
     2. [Initialize variables] (https://github.com/autojmh/autojmh-source-code/wiki/Initialize-variables)
     3. [Refine the microbenchmark](https://github.com/autojmh/autojmh-source-code/wiki/Refine-the-microbenchmark)
