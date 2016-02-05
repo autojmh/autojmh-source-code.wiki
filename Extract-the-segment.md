@@ -106,11 +106,11 @@ The code in STEP 2 still have some issues. The statement being bechmarked is goi
             return a;
         }
     }
-> The resulting microbenchmark after the DCE analysis. A final return is added and now the measured segment is not affected by DCE.
+> *The resulting microbenchmark after the DCE analysis. A final return is added and now the measured segment is not affected by DCE.*
 
 ### Avoid Transient-State
 
-After the first execution of the microbenchmark, the list gets sorted. This changes the performance of the following executions and forbid us to asses the performance of the case in which the list is not sorted. To ensure that all executions of a microbenchmark performs the same calculations, **AutoJMH** performs an analysis to determine which variables are being changed and adds code to reset them. Currently, there are some limiatations in this analysis. Variables being reset are those being assigned inside the microbenchmark that are also present in an expression of branching statement (`if`, `for`, etc.). Also, mutable object passed as parameters and object whose methods are called. In the current case, the `list` variable is reset by **AutoJMH**. To do so, values are readed from a variable specially created for it:
+After the first execution of the microbenchmark, the list gets sorted. This changes the performance of the following executions and forbid us to asses the performance of the case in which the list is not sorted. To ensure that all executions of a microbenchmark performs the same computations, **AutoJMH** performs an analysis to determine which variables are being changed and adds code to reset them. Currently, there are some limiatations in this analysis. Variables being reset are those being assigned inside the microbenchmark also present a branching statement's expression (`if`, `for`, etc.). Mutable object passed as parameters and object whose methods are called are reset as well. In the current case, the `list` variable is reset by **AutoJMH**. To do so, values are readed from a variable specially created for it:
 
     @State(Scope.Thread)
     public class org_packagename_YourClassName_348 {
@@ -147,4 +147,4 @@ After the first execution of the microbenchmark, the list gets sorted. This chan
             return a;
         }
     }
-> FINAL STEP. The microbenchmark is complete.
+> *FINAL STEP. The microbenchmark is complete. Note the new `@Setup` method added to reset the variable `list`*
