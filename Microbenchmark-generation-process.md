@@ -21,7 +21,7 @@ To ilustrate the generation process, let's play with the following hypothetical 
         
         return a;  
     }
->*Motivation example. Admittedly, is not the most realistic production code, but it will help us describe the functionalities of **AutoJMH** in one shot.* 
+>*Motivation example. Admittedly, is not the most realistic production code, but it will help us describe the functionalities of **AutoJMH** in one shot* 
 
 We mentioned that **AutoJMH** takes as an input a code segment. We tell the tool the exact segment we want to benchmark using the `/** @bench-this */` javadoc-like comment. The statement following the comment will be benchmarked. In this case is the statement `int a = myCustomSortMethod(list);`. We did not use regular annotations, because you can't just anotate any statement in Java and we wanted to create microbenchmarks for any statement.
 
