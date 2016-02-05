@@ -77,7 +77,7 @@ Now we have a microbenchmark that will execute. However, more work has to be don
 In STEP 3 **AutoJMH** achieved a code that compiles and runs without exceptions. However, the generated code is affected by DCE. Also, after the first execution, the list gets sorted, changing the performance of the code. More tweaks are needed in order to achieve a good microbenchmark.
 
 ### Avoid DCE
-The code in STEP 2 still have some issues. The statement being bechmarked is going to be partially removed as dead code. Since no one is using the value of variable `a`, only the call to `gnomesort` will be made and the computations `Math.log(n * n / 2)` will be removed. **AutoJMH** is able to detect this by performing a [liveness analysis](https://en.wikipedia.org/wiki/Live_variable_analysis) in both the original code and the resulting microbenchmark so far. Then it ensures that all variables live in the original code, are still live in the microbenchmark by adding a final `return` to the microbenchmark or consuming it with a JMH black hole:
+The code in STEP 2 still have some issues. The statement being benchmarked is going to be partially removed as dead code. Since no one is using the value of variable `a`, only the call to `gnomesort` will be made and the computations `Math.log(n * n / 2)` will be removed. **AutoJMH** is able to detect this by performing a [liveness analysis](https://en.wikipedia.org/wiki/Live_variable_analysis) in both the original code and the resulting microbenchmark so far. Then it ensures that all variables live in the original code, are still live in the microbenchmark by adding a final `return` to the microbenchmark or consuming it with a JMH black hole:
 
     @State(Scope.Thread)
     public class org_packagename_YourClassName_348 {
