@@ -40,7 +40,7 @@ To ilustrate these features, let's take the following hypothetical code:
 
 We mentioned that **AutoJMH** takes as an input a code segment. We tell the tool the exact segment we want to benchmark using the `/** @bench-this */` javadoc-like comment. The statement following the comment will be benchmarked. In this case is the statement `int a = myCustomSortMethod(list);`. We did not use regular annotations, because you can't just anotate any statement in Java and we wanted to create microbenchmarks for any statement.
 
-1. [Extract the segment] (https://github.com/autojmh/autojmh-source-code/wiki/--Extract-the-segment)
+1. [Extract the segment] (https://github.com/autojmh/autojmh-source-code/wiki/Extract-the-segment)
 2. [Initialize variables] (https://github.com/autojmh/autojmh-source-code/wiki/Initialize-variables)
 3. [Refine the microbenchmark](https://github.com/autojmh/autojmh-source-code/wiki/Refine-the-microbenchmark)
 
