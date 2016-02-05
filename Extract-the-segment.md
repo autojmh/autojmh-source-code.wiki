@@ -35,3 +35,38 @@ This code have problems. First of all, it simply won't compile. The declaration 
         }
     }
 >*STEP 2.* ***AutoJMH*** *refines the microbenchmark to include variable and method declarations. The code can compile now, but still have deficiencies*. 
+
+## Initialize variables
+
+The microbenchmark now compiles, but it has many problems. If we run this microbenchmark we will get nothing but a big fat `NullPointerException` since no variable is initialized. Here is where the training execution is used. **AutoJMH** instrument the original program and then runs the training execution to record the values of the variables entering and leaving the segment. Finally, this data is stored to disk and code to retrieve it is added to the microbenchmark:
+
+    @State(Scope.Thread)
+    public class org_packagename_YourClassName_348 {
+        int n;
+        List<Integer> list;
+
+        private static int gnomesort(List<Integer> ar) {
+            int i = 0; int k = 0;
+            while (i < ar.size()) {
+                if (i == 0 || ar.get(i-1) <= ar.get(i)) i++;
+                else { int tmp = ar.get(i); ar.set(i, ar.get(i-1)); ar.set(--i, tmp); }
+                k++;
+            }
+            return k;
+        }
+
+        @Setup
+        public void setup() {
+            Loader loader_348 = new Loader("usr/data/YourClassName_348");
+			list = loader_348.readIntegerList();
+			n = loader_348.readInt();
+        }
+
+        @Benchmark
+        public int doBenchmark() {
+            int a = (int)Math.log(n * n / 2) * gnomesort(list);
+        }
+    }
+> *STEP 3.* ***AutoJMH*** *has added code to initialize variables. Still, some more tweaks are needed*
+
+Now we have a microbenchmark that will execute. However, more work has to be done to avoid DCE and keep the microbenchmark performing the same computations in every run. 
