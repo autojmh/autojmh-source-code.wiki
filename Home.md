@@ -6,5 +6,3 @@ We start this project because we want to asses the performance of different vers
 
 1. [Features](https://github.com/autojmh/autojmh-source-code/wiki/Features-of-AutoJMH)
 2. [Microbenchmark generation process] (https://github.com/autojmh/autojmh-source-code/wiki/Microbenchmark-generation-process)
-    2. [Initialize variables] (https://github.com/autojmh/autojmh-source-code/wiki/Initialize-variables)
-    3. [Refine the microbenchmark](https://github.com/autojmh/autojmh-source-code/wiki/Refine-the-microbenchmark)
